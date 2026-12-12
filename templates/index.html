@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}IMGUTIL — Simple Image Tools{% endblock %}
+
+{% block content %}
+
+<section class="hero container">
+
+    <h1>
+        Your images,
+        <span>ready for anything.</span>
+    </h1>
+
+    <p class="hero-description">
+        Compress, resize and convert your images with simple tools designed to make your workflow easier.
+    </p>
+
+</section>
+
+<section class="tools-section container">
+
+    <div class="section-heading">
+        <h2>Explore our tools</h2>
+        <p>Everything you need to prepare you images.</p>
+    </div>
+
+    <div class="tools-grid">
+
+        <a href="{{ url_for('compress') }}" class="tool-card">
+
+            <div class="tool-icon">
+                <img src="{{ url_for('static', filename='images/icons/image-compress.svg') }}" alt="">
+            </div>
+
+            <div class="tool-info">
+
+                <h3>Image Compression</h3>
+
+                <p>Reduce image file sizes while keeping quality under control.</p>
+
+            </div>
+
+            <img src="{{ url_for('static', filename='images/icons/arrow-top-right.svg') }}" class="tool-arrow" alt="">
+        </a>
+
+        <a href="{{ url_for('resize') }}" class="tool-card">
+
+            <div class="tool-icon">
+                <img src="{{ url_for('static', filename='images/icons/image-resize.svg') }}" alt="">
+            </div>
+
+            <div class="tool-info">
+                <h3>Image Resizing</h3>
+                <p>
+                    Change image dimensions while maintaining the aspect ratio.
+                </p>
+            </div>
+
+            <img src="{{ url_for('static', filename='images/icons/arrow-top-right.svg') }}" class="tool-arrow" alt="">
+
+        </a>
+
+        <a href="{{ url_for('convert') }}" class="tool-card">
+
+            <div class="tool-icon">
+                <img src="{{ url_for('static', filename='images/icons/image-convert.svg') }}" alt="">
+            </div>
+
+            <div class="tool-info">
+                <h3>Image Conversion</h3>
+                <p>
+                    Convert images between popular formats
+                    like JPEG, PNG and WEBP.
+                </p>
+            </div>
+
+            <img src="{{ url_for('static', filename='images/icons/arrow-top-right.svg') }}" class="tool-arrow" alt="">
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- how it works -->
+
+
+<section class="how-it-works container">
+
+    <div class="section-heading">
+        <h2>How it works.</h2>
+        <p>Three simple steps. No complicated workflow.</p>
+    </div>
+
+    <div class="steps-grid">
+
+        <div class="step-card">
+            <span class="step-number">01</span>
+            <h3>Upload</h3>
+            <p>Choose an image from your device.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">02</span>
+            <h3>Configure</h3>
+            <p>Adjust the settings for your needs.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">03</span>
+            <h3>Download</h3>
+            <p>Preview and download your processed image.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

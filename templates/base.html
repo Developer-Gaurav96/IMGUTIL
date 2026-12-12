@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <script>
+        const savedTheme = localStorage.getItem("imgutil-theme");
+        const preferredTheme = window.matchMedia(
+            "(prefers-color-scheme: light)"
+        ).matches ? "light" : "dark";
+
+        document.documentElement.dataset.theme =
+            savedTheme || preferredTheme;
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}IMGUTIL — Simple Image Tools{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar container">
+
+            <a href="{{ url_for('home') }}" class="brand">IMGUTIL</a>
+
+            <div class="nav-links">
+
+                <a href="{{ url_for('compress') }}" class="{% if request.endpoint == 'compress' %}active{% endif %}">
+                    Compress
+                </a>
+
+                <a href="{{ url_for('resize') }}" class="{% if request.endpoint == 'resize' %}active{% endif %}">
+                    Resize
+                </a>
+
+                <a href="{{ url_for('convert') }}" class="{% if request.endpoint == 'convert' %}active{% endif %}">
+                    Convert
+                </a>
+
+            </div>
+
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme">
+
+                <img src="{{ url_for('static', filename='images/icons/sun.svg') }}" id="theme-icon" alt="">
+
+            </button>
+
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>IMGUTIL - Simple image tools.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+
+</html>
