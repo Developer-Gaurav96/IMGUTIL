@@ -530,7 +530,7 @@ main {
     padding: 36px 24px;
 
     background: var(--surface);
-    border: 1px dashed var(border);
+    border: 1px dashed var(--border);
     border-radius: 14px;
 
     text-align: center;
@@ -810,3 +810,101 @@ main {
     border-color: var(--danger);
 
 }
+
+.compression-settings{
+    margin-top: 24px;
+    padding: 24px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.settings-header h2{
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.settings-header p{
+    margin-top: 5px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.quality-control{
+    margin-top: 24px;
+}
+
+.quality-label{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.quality-label label{
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.quality-label span{
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.quality-control input{
+    width: 100%;
+    margin-top: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.quality-range{
+    display: flex;
+    justify-content: space-between;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.compress-button{
+    width: 100%;
+    margin-top: 22px;
+    padding: 12px 18px;
+
+    color: #FFFFFF;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-button);
+
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: background 180ms ease;
+
+}
+
+.compress-button:hover{
+    background: var(--accent-hover);
+}
+
+.compress-button:disabled{
+    opacity: 0.6;
+    cursor: not-allowed;    
+}
+
+#quality-slider {
+    width: 100%;
+    height: 5px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+#quality-slider::-webkit-slider-thumb {
+    width: 17px;
+    height: 17px;
+    cursor: grab;
+}
+

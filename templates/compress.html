@@ -81,6 +81,43 @@
 
         </div>
 
+        <div class="compression-settings" id="compression-settings" hidden>
+
+            <div class="settings-header">
+                <h2>Compression settings</h2>
+                <p>Adjust the output quality of your image.</p>
+            </div>        
+
+            <div class="quality-control">
+
+                <div class="quality-label">
+                    <label for="quality-slider">Image quality</label>
+                    <span id="quality-value">80%</span>
+                </div>
+
+                <input 
+                    type="range"    
+                    id="quality-slider"
+                    min="10"
+                    max="100"
+                    value="80"
+                >
+
+                <div class="quality-range">
+                    <span>Smaller file</span>
+                    <span>Better quality</span>
+                </div>
+
+            </div>
+
+            <p class="format-note" id="format-note">
+                Higher quality usually produces a larger file.
+            </p>
+
+            <button class="compress-button" id="compress-button" type="button">Compress image</button>
+
+        </div>
+
     </div>
 
 </section>
