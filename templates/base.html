@@ -35,6 +35,10 @@
 
             <div class="nav-links">
 
+                <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">
+                    Home
+                </a>
+
                 <a href="{{ url_for('compress') }}" class="{% if request.endpoint == 'compress' %}active{% endif %}">
                     Compress
                 </a>
