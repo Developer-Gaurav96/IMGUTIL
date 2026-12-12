@@ -21,7 +21,7 @@
 
         <div class="upload-area" id="upload-area">
 
-            <input type="file" id="image-input" accept="image/jpeg,image/png,image/webp">
+            <input type="file" id="image-input" accept="image/jpeg,image/png,image/webp" hidden>
 
             <div class="upload-content" id="upload-content">
 
@@ -45,14 +45,26 @@
 
         </div>
 
-        <div class="image-preview" id="image-preview">
+        <div class="image-preview" id="image-preview" hidden>
 
             <div class="preview-header">
+
                 <h2>Selected image</h2>
 
-                <button class="replace-button" id="replace-button" type="button">
-                    Repace image
-                </button>
+                <div class="preview-actions">
+
+                    <button class="icon-button" id="replace-button" type="button" aria-label="Replace image"
+                        title="Replace image">
+                        <span class="replace-icon" aria-hidden="true"></span>
+                    </button>
+
+                    <button class="icon-button delete-button" id="delete-button" type="button" aria-label="Delete image"
+                        title="Delete image">
+                        <span class="delete-icon" aria-hidden="true"></span>
+                    </button>
+
+                </div>
+
             </div>
 
             <div class="preview-content">
@@ -62,7 +74,7 @@
                 <div class="file-details">
                     <h3 id="file-name"></h3>
                     <p id="file-size"></p>
-                    <p id="file-dimensios"></p>
+                    <p id="file-dimensions"></p>
                 </div>
 
             </div>

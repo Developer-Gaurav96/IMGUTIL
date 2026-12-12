@@ -1,3 +1,7 @@
+[hidden] {
+    display: none !important;
+}
+
 :root,
 [data-theme="dark"] {
     color-scheme: dark;
@@ -531,7 +535,7 @@ main {
 
     text-align: center;
 
-    transition: 
+    transition:
         border-color 200ms ease,
         background 200ms ease;
 }
@@ -631,7 +635,7 @@ main {
 
 .replace-button{
     padding: 8px 12px;
-    
+
     color: var(--accent);
     background: var(--accent-soft);
     border: 1px solid var(--border);
@@ -650,13 +654,16 @@ main {
 }
 
 .preview-content > img {
-    width: 120px;
-    height: 100px;
-    object-fit: contain;
+    display: block;
 
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 9px;
+    max-width: 220px;
+    max-height: 180px;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+    border-radius: 10px;
 }
 
 .file-details{
@@ -697,11 +704,6 @@ main {
     .preview-content{
         align-items: flex-start;
         gap: 14px;
-    }
-
-    .preview-content > img{
-        width: 90px;
-        height: 90px;
     }
 }
 
@@ -748,4 +750,63 @@ main {
 
 .breadcrumbs span[aria-current="page"] {
     color: var(--text-primary);
+}
+
+.preview-actions{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon-button{
+    width: 36px;
+    height: 36px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--surface-hover);
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+    cursor: pointer;
+
+    transition: background 180ms ease, border-color 180ms ease;
+}
+
+.icon-button span {
+    display: block;
+    width: 17px;
+    height: 17px;
+    background-color: var(--text-secondary);
+    transition: background-color 180ms ease;
+}
+
+.replace-icon {
+    -webkit-mask: url("../images/icons/replace-image.svg") center / contain no-repeat;
+    mask: url("../images/icons/replace-image.svg") center / contain no-repeat;
+}
+
+.delete-icon {
+    -webkit-mask: url("../images/icons/delete.svg") center / contain no-repeat;
+    mask: url("../images/icons/delete.svg") center / contain no-repeat;
+}
+
+.icon-button:hover .replace-icon {
+    background-color: var(--accent);
+}
+
+.delete-button:hover .delete-icon {
+    background-color: var(--danger);
+}
+
+.icon-button:hover{
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+.delete-button:hover{
+    background: rgba(248, 113, 113, 0.12);
+    border-color: var(--danger);
+
 }
