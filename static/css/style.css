@@ -171,6 +171,8 @@ button {
 }
 
 .theme-toggle {
+    position: relative;
+
     width: 40px;
     height: 40px;
     flex-shrink: 0;
@@ -184,14 +186,62 @@ button {
 
     cursor: pointer;
 
-    transition:
+    transition: 
         background 180ms ease,
         border-color 180ms ease;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover{
     background: var(--accent-soft);
     border-color: var(--accent);
+}
+
+.theme-icon{
+    position: absolute;
+    
+    Width: 19px;
+    height: 19px;
+
+    background-color: var(--text);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    transition:
+        opacity 250ms ease,
+        transform 350ms ease;
+}
+
+.sun-icon{
+    -webkit-mask: url("/static/images/icons/sun.svg") center / contain no-repeat;
+    mask: url("/static/images/icons/sun.svg") center / contain no-repeat;
+}
+
+.moon-icon{
+    -webkit-mask: url("/static/images/icons/moon.svg") center / contain no-repeat;
+    mask: url("/static/images/icons/moon.svg") center / contain no-repeat;
+}
+
+/* theme icon transition */
+
+html[data-theme="dark"] .sun-icon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+html[data-theme="dark"] .moon-icon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+}
+
+html[data-theme="light"] .sun-icon {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+}
+
+html[data-theme="light"] .moon-icon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
 }
 
 .theme-toggle img {
@@ -532,7 +582,7 @@ main {
     padding: 36px 24px;
 
     background: var(--surface);
-    border: 1px dashed var(--border);
+    border: 2px dashed var(--border);
     border-radius: 14px;
 
     text-align: center;

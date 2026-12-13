@@ -1,3 +1,16 @@
+const themeToggle = document.getElementById("theme-toggle");
+
+themeToggle.addEventListener("click", function () {
+    const currentTheme = document.documentElement.dataset.theme;
+
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+    document.documentElement.dataset.theme = newTheme;
+
+    localStorage.setItem("imgutil-theme", newTheme);
+});
+
+
 
 const imageInput = document.getElementById("image-input");
 
