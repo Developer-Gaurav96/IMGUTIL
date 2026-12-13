@@ -16,6 +16,20 @@ if (imageInput) {
 
     const compressButton = document.getElementById("compress-button");
 
+    const compressionResults = document.getElementById("compression-results");
+    const originalSize = document.getElementById("original-size");
+    const compressedSize = document.getElementById("compressed-size");
+    const spaceSaved = document.getElementById("space-saved");
+    const downloadButton = document.getElementById("download-button");
+
+    const compressedPreviewTrigger = document.getElementById("compressed-preview-trigger");
+    const compressedPreviewImage = document.getElementById("compressed-preview-image");
+
+    const imageModal = document.getElementById("image-modal");
+    const modalImage = document.getElementById("modal-image");
+
+    let compressedImageUrl = null;
+
     const fileName = document.getElementById("file-name");
     const fileSize = document.getElementById("file-size");
     const fileDimensions = document.getElementById("file-dimensions");
@@ -60,12 +74,34 @@ if (imageInput) {
         qualityValue.textContent = "80%";
         formatNote.textContent =
             "Higher quality usually produces a larger file.";
+
+        compressionResults.hidden = true;
+
+        compressedPreviewImage.src = "";
+        modalImage.src = "";
+        closeImageModal();
+
+        if (compressedImageUrl) {
+            URL.revokeObjectURL(compressedImageUrl);
+            compressedImageUrl = null;
+        }
     }
 
     function handleImage(file) {
         if (!file) {
             return;
         }
+
+        compressionResults.hidden = true;
+
+        if (compressedImageUrl) {
+            URL.revokeObjectURL(compressedImageUrl);
+            compressedImageUrl = null;
+        }
+
+        compressedPreviewImage.src = "";
+        modalImage.src = "";
+        closeImageModal();
 
         if (!allowedTypes.includes(file.type)) {
             showError("Please select a JPEG, PNG or WEBP image.");
@@ -153,7 +189,9 @@ if (imageInput) {
     });
 
     qualitySlider.addEventListener("input", function () {
-        qualityValue.textContent = `${qualitySlider.value}%`;
+        if (!qualitySlider.disabled) {
+            qualityValue.textContent = `${qualitySlider.value}%`;
+        }
     });
 
     compressButton.addEventListener("click", async function () {
@@ -182,23 +220,73 @@ if (imageInput) {
             }
 
             const blob = await response.blob();
-            const downloadUrl = URL.createObjectURL(blob);
 
-            const link = document.createElement("a");
-            link.href = downloadUrl;
-            link.download = `compressed.${currentFile.type.split("/")[1]}`;
+            if (compressedImageUrl) {
+                URL.revokeObjectURL(compressedImageUrl);
+            }
 
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
+            compressedImageUrl = URL.createObjectURL(blob);
 
-            URL.revokeObjectURL(downloadUrl);
+            compressedPreviewImage.src = compressedImageUrl;
+            modalImage.src = compressedImageUrl;
+
+            const savedBytes = currentFile.size - blob.size;
+            const savedPercentage = (savedBytes / currentFile.size) * 100;
+
+            originalSize.textContent = formatFileSize(currentFile.size);
+            compressedSize.textContent = formatFileSize(blob.size);
+
+            spaceSaved.textContent = savedBytes > 0
+                ? `${savedPercentage.toFixed(1)}% saved`
+                : `${Math.abs(savedPercentage).toFixed(1)}% larger`;
+
+            compressionResults.hidden = false;
 
         } catch (error) {
-            showError(error.message || "Image compression failed.");
+            showError(error.message || "Image Compression failed.");
         } finally {
             compressButton.disabled = false;
             compressButton.textContent = "Compress image";
+        }
+    });
+
+    downloadButton.addEventListener("click", function () {
+        if (!compressedImageUrl || !currentFile) {
+            return;
+        }
+
+        const link = document.createElement("a");
+        link.href = compressedImageUrl;
+        link.download = `compressed.${currentFile.type.split("/")[1]}`;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+    });
+
+    compressedPreviewTrigger.addEventListener("click", function () {
+        if (!compressedImageUrl) {
+            return;
+        }
+
+        imageModal.hidden = false;
+        document.body.style.overflow = "hidden";
+    });
+
+    function closeImageModal() {
+        imageModal.hidden = true;
+        document.body.style.overflow = "";
+    }
+
+    imageModal.addEventListener("click", function (event) {
+        if (event.target === imageModal) {
+            closeImageModal();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !imageModal.hidden) {
+            closeImageModal();
         }
     });
 }

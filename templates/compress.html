@@ -86,7 +86,7 @@
             <div class="settings-header">
                 <h2>Compression settings</h2>
                 <p>Adjust the output quality of your image.</p>
-            </div>        
+            </div>
 
             <div class="quality-control">
 
@@ -95,13 +95,7 @@
                     <span id="quality-value">80%</span>
                 </div>
 
-                <input 
-                    type="range"    
-                    id="quality-slider"
-                    min="10"
-                    max="100"
-                    value="80"
-                >
+                <input type="range" id="quality-slider" min="10" max="100" value="80">
 
                 <div class="quality-range">
                     <span>Smaller file</span>
@@ -115,6 +109,48 @@
             </p>
 
             <button class="compress-button" id="compress-button" type="button">Compress image</button>
+
+        </div>
+
+        <div class="compression-results" id="compression-results" hidden>
+
+            <h2>Compression complete</h2>
+
+            <button class="compressed-preview-trigger" id="compressed-preview-trigger" type="button"
+                aria-label="Preview compressed image">
+                <img src="" alt="Compressed image preview" id="compressed-preview-image">
+            </button>
+
+            <div class="result-details">
+
+                <div>
+                    <span>Original size</span>
+                    <strong id="original-size"></strong>
+                </div>
+
+                <div>
+                    <span>Compressed size</span>
+                    <strong id="compressed-size"></strong>
+                </div>
+
+                <div>
+                    <span>Space saved</span>
+                    <strong id="space-saved"></strong>
+                </div>
+
+            </div>
+
+            <button class="download-button" id="download-button" type="button">Download image</button>
+
+        </div>
+
+        <div class="image-modal" id="image-modal" hidden>
+
+            <div class="image-modal-content" role="dialog" aria-modal="true" aria-label="Compressed image preview">
+
+                <img src="" alt="Full-size compressed image" id="modal-image">
+
+            </div>
 
         </div>
 
