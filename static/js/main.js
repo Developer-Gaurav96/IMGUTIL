@@ -43,6 +43,40 @@ if (imageInput) {
 
     let compressedImageUrl = null;
 
+    async function compressImage(file, quality){
+        const image = new Image();
+        const imageUrl = URL.createObjectURL(file);
+
+        try{
+            image.src = imageUrl;
+
+            await new Promise(function(resolve, reject) {
+                image.onload = resolve;
+                image.onerror = reject;
+            });
+
+            const canvas = document.createElement("canvas");
+            canvas.width = image.naturalWidth;
+            canvas.height = image.naturalHeight;
+
+            const context = canvas.getContext("2d");
+            context.drawImage(image, 0, 0);
+
+            const blob = await new Promise(function (resolve) {
+                canvas.toBlob(resolve, file.type, quality / 100);
+            });
+
+            if (!blob) {
+                throw new Error("Unable to compress this image.");
+            }
+
+            return blob;
+
+        } finally {
+            URL.revokeObjectURL(imageUrl);
+        }
+    } 
+
     const fileName = document.getElementById("file-name");
     const fileSize = document.getElementById("file-size");
     const fileDimensions = document.getElementById("file-dimensions");
@@ -213,26 +247,11 @@ if (imageInput) {
             return;
         }
 
-        const formData = new FormData();
-
-        formData.append("image", currentFile);
-        formData.append("quality", qualitySlider.value);
-
         compressButton.disabled = true;
         compressButton.textContent = "Compressing...";
 
         try {
-            const response = await fetch("/compress", {
-                method: "POST",
-                body: formData
-            });
-
-            if (!response.ok) {
-                const message = await response.text();
-                throw new Error(message);
-            }
-
-            const blob = await response.blob();
+            const blob = await compressImage(currentFile, qualitySlider.value);
 
             if (compressedImageUrl) {
                 URL.revokeObjectURL(compressedImageUrl);
