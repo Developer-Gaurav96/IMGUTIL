@@ -85,6 +85,22 @@ button {
     font: inherit;
 }
 
+*,
+*::before,
+*::after {
+    transition:
+        background-color 250ms ease,
+        color 250ms ease,
+        border-color 250ms ease,
+        box-shadow 250ms ease;
+}
+
+body {
+    transition:
+        background 250ms ease,
+        color 250ms ease;
+}
+
 /* shared container */
 
 
