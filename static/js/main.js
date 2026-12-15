@@ -10,6 +10,301 @@ themeToggle.addEventListener("click", function () {
     localStorage.setItem("imgutil-theme", newTheme);
 });
 
+const resizeImageInput = document.getElementById("resize-image-input");
+
+if (resizeImageInput) {
+    const resizeUpload = document.getElementById("resize-upload");
+    const resizeBrowseButton = document.getElementById("resize-browse-button");
+    const resizeUploadContent = document.getElementById("resize-upload-content");
+    const resizeEditor = document.getElementById("resize-editor");
+
+    const resizePreviewImage = document.getElementById("resize-preview-image");
+    const resizeReplaceButton = document.getElementById("resize-replace-button");
+
+    const resizeScale = document.getElementById("resize-scale");
+    const resizeScaleValue = document.getElementById("resize-scale-value");
+
+    const resizeWidth = document.getElementById("resize-width");
+    const resizeHeight = document.getElementById("resize-height");
+
+    const resizeMaintainRatio = document.getElementById("resize-maintain-ratio");
+    const resizePreventUpscaling = document.getElementById("resize-prevent-upscaling");
+
+    const resizeDownloadButton = document.getElementById("resize-download-button");
+
+    let resizeCurrentFile = null;
+    let resizeImageUrl = null;
+    let resizeOriginalWidth = 0;
+    let resizeOriginalHeight = 0;
+
+    const MAX_RESIZE_FILE_SIZE = 15 * 1024 * 1024;
+    const MAX_RESIZE_PIXELS = 25 * 1000 * 1000;
+
+    const resizeAllowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    function handleResizeImage(file) {
+        if (!file) return;
+
+        if (!resizeAllowedTypes.includes(file.type)) {
+            alert("Please select a JPG, PNG or WEBP image.");
+            return;
+        }
+
+        if (file.size > MAX_RESIZE_FILE_SIZE) {
+            alert("Image size must be less than 15 MB.");
+            return;
+        }
+
+        const imageUrl = URL.createObjectURL(file);
+        const image = new Image();
+
+        image.onload = function () {
+            const width = image.naturalWidth;
+            const height = image.naturalHeight;
+
+            if (height * width > MAX_RESIZE_PIXELS) {
+                URL.revokeObjectURL(imageUrl);
+                alert("Image dimensions cannot exceed 25 megapixels.");
+                return;
+            }
+
+            if (resizeImageUrl) {
+                URL.revokeObjectURL(resizeImageUrl);
+            }
+
+            resizeCurrentFile = file;
+            resizeImageUrl = imageUrl;
+
+            resizeOriginalHeight = height;
+            resizeOriginalWidth = width;
+
+            resizePreviewImage.src = resizeImageUrl;
+
+            resizeWidth.value = width;
+            resizeHeight.value = height;
+
+            document.getElementById("resize-original-dimensions").textContent =
+                "Original: " + width + " × " + height + " px";
+
+            document.getElementById("resize-output-dimensions").textContent =
+                "Output: " + width + " × " + height + " px";
+
+            resizeScale.max = resizePreventUpscaling.checked ? 100 : 200;
+            resizeScale.value = 100;
+            resizeScaleValue.textContent = "100% of original size";
+
+            resizeUpload.hidden = true;
+            resizeEditor.hidden = false;
+
+        };
+
+        image.onerror = function () {
+            URL.revokeObjectURL(imageUrl);
+            alert("Unable to open this image. Please try another file.");
+        };
+
+        image.src = imageUrl;
+    }
+
+    function updateResizeSettings() {
+        const pixelLimitScale = Math.sqrt(
+            MAX_RESIZE_PIXELS / (resizeOriginalWidth * resizeOriginalHeight)
+        ) * 100;
+
+        const maxScale = Math.min(
+            resizePreventUpscaling.checked ? 100 : 200,
+            pixelLimitScale
+        );
+
+        resizeScale.max = maxScale;
+
+        let scale = Number(resizeScale.value);
+
+        if (scale > maxScale) {
+            scale = maxScale;
+            resizeScale.value = scale;
+        }
+
+        const outputWidth = Math.round(resizeOriginalWidth * scale / 100);
+        const outputHeight = Math.round(resizeOriginalHeight * scale / 100);
+
+        resizeScaleValue.textContent = scale + "% of original size";
+
+        resizeWidth.value = outputWidth;
+        resizeHeight.value = outputHeight;
+
+        document.getElementById("resize-output-dimensions").textContent =
+            "Output: " + outputWidth + " × " + outputHeight + " px";
+
+    }
+
+    function updateResizeDimensions() {
+        const width = Number(resizeWidth.value);
+        const height = Number(resizeHeight.value);
+
+        document.getElementById("resize-output-dimensions").textContent =
+            "Output: " + width + " × " + height + " px";
+
+        const widthScale = width / resizeOriginalWidth * 100;
+        const heightScale = height / resizeOriginalHeight * 100;
+
+        resizeScaleValue.textContent =
+            Math.round((widthScale + heightScale) / 2) + "% of original size";
+    }
+
+    resizeScale.addEventListener("input", updateResizeSettings);
+
+    resizePreventUpscaling.addEventListener("change", updateResizeSettings);
+
+    resizeWidth.addEventListener("input", function () {
+        let width = Number(resizeWidth.value);
+
+        if (width < 1) return;
+
+        const maxWidth = resizeOriginalWidth *
+            (resizePreventUpscaling.checked ? 1 : 2);
+
+        if (width > maxWidth) {
+            width = maxWidth;
+            resizeWidth.value = width;
+        }
+
+        if (resizeMaintainRatio.checked) {
+            let height = Math.round(
+                width * resizeOriginalHeight / resizeOriginalWidth
+            );
+
+            resizeHeight.value = height;
+        }
+
+    });
+
+    resizeHeight.addEventListener("input", function () {
+        let height = Number(resizeHeight.value);
+
+        if (height < 1) return;
+
+        const maxHeight = resizeOriginalHeight *
+            (resizePreventUpscaling.checked ? 1 : 2);
+
+        if (height > maxHeight) {
+            height = maxHeight;
+            resizeHeight.value = height;
+        }
+
+        if (resizeMaintainRatio.checked) {
+            let width = Math.round(
+                height * resizeOriginalWidth / resizeOriginalHeight
+            );
+
+            resizeWidth.value = width;
+        }
+
+        updateResizeDimensions();
+    });
+
+
+    resizeDownloadButton.addEventListener("click", function () {
+        if (!resizeCurrentFile || !resizeImageUrl) {
+            alert("Please select an image first.");
+            return;
+        }
+
+        const width = Number(resizeWidth.value);
+        const height = Number(resizeHeight.value);
+
+        if (
+            !Number.isInteger(width) ||
+            !Number.isInteger(height) ||
+            width < 1 ||
+            height < 1
+        ) {
+            alert("Please enter valid image dimensions.");
+            return;
+        }
+
+        if (width * height > MAX_RESIZE_PIXELS) {
+            alert("Output dimensions cannot exceed 25 megapixels.");
+            return;
+        }
+
+        const image = new Image();
+
+        image.onload = function () {
+            const canvas = document.createElement("canvas");
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const context = canvas.getContext("2d");
+
+            context.drawImage(image, 0, 0, width, height);
+
+            canvas.toBlob(function (blob) {
+                if (!blob) {
+                    alert("Unable to resize this image.");
+                    return;
+                }
+
+                const downloadUrl = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+
+                const extension = resizeCurrentFile.type.split("/")[1];
+
+                link.href = downloadUrl;
+                link.download = "resized-image." + extension;
+
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+
+                setTimeout(function () {
+                    URL.revokeObjectURL(downloadUrl);
+                }, 1000);
+
+            }, resizeCurrentFile.type);
+        };
+
+        image.onerror = function () {
+            alert("Unable to resize this image.");
+        };
+
+        image.src = resizeImageUrl;
+    });
+
+    resizeBrowseButton.addEventListener("click", function () {
+        resizeImageInput.click();
+    });
+
+    resizeReplaceButton.addEventListener("click", function () {
+        resizeImageInput.click();
+    });
+
+    resizeImageInput.addEventListener("change", function () {
+        handleResizeImage(this.files[0]);
+        this.value = "";
+    });
+
+    resizeUpload.addEventListener("dragover", function (event) {
+        event.preventDefault();
+        resizeUpload.classList.add("drag-over");
+    });
+
+    resizeUpload.addEventListener("dragleave", function () {
+        resizeUpload.classList.remove("drag-over");
+    });
+
+    resizeUpload.addEventListener("drop", function (event) {
+        event.preventDefault();
+        resizeUpload.classList.remove("drag-over");
+
+        handleResizeImage(event.dataTransfer.files[0]);
+    });
+}
 
 
 const imageInput = document.getElementById("image-input");
@@ -43,14 +338,14 @@ if (imageInput) {
 
     let compressedImageUrl = null;
 
-    async function compressImage(file, quality){
+    async function compressImage(file, quality) {
         const image = new Image();
         const imageUrl = URL.createObjectURL(file);
 
-        try{
+        try {
             image.src = imageUrl;
 
-            await new Promise(function(resolve, reject) {
+            await new Promise(function (resolve, reject) {
                 image.onload = resolve;
                 image.onerror = reject;
             });
@@ -75,7 +370,7 @@ if (imageInput) {
         } finally {
             URL.revokeObjectURL(imageUrl);
         }
-    } 
+    }
 
     const fileName = document.getElementById("file-name");
     const fileSize = document.getElementById("file-size");

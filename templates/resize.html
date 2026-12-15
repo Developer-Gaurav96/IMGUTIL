@@ -1,1 +1,113 @@
-<h1>Image Resizing</h1>
+{% extends "base.html" %}
+
+{% block title %}Resize Image — IMGUTIL{% endblock %}
+
+{% block content %}
+
+<section class="tool-page container">
+
+    <div class="tool-page-heading">
+        <h1>Resize Image</h1>
+        <p>Resize your images with a live preview.</p>
+    </div>
+
+    <div class="workspace">
+
+        <!-- Image upload -->
+        <div class="upload-area" id="resize-upload">
+
+            <input type="file" id="resize-image-input" accept="image/jpeg,image/png,image/webp" hidden>
+
+            <div class="upload-content" id="resize-upload-content">
+
+                <div class="upload-icon">
+                    <img src="{{ url_for('static', filename='images/icons/upload.svg') }}" alt="">
+                </div>
+
+                <h2>Select an image</h2>
+                <p>Drag and drop an image here or browse your files.</p>
+
+                <button type="button" class="browse-button" id="resize-browse-button">
+                    Choose image
+                </button>
+
+                <p class="upload-hint">JPG, PNG or WEBP. Maximum size: 15 MB.</p>
+            </div>
+
+        </div>
+
+
+        <!-- Resize editor -->
+        <div class="resize-editor" id="resize-editor" hidden>
+
+            <div class="resize-preview">
+
+                <div class="resize-preview-heading">
+                    <h2>Original Image</h2>
+                    <button type="button" id="resize-replace-button">
+                        Replace image
+                    </button>
+                </div>
+
+                <div class="resize-preview-stage">
+                    <img id="resize-preview-image" alt="Image preview">
+                </div>
+
+                <div class="resize-image-info">
+                    <p id="resize-original-dimensions"></p>
+                    <p id="resize-output-dimensions"></p>
+                </div>
+
+            </div>
+
+            <div class="resize-controls">
+
+                <h2>Resize settings</h2>
+
+                <div class="resize-scale-control">
+                    <div class="resize-scale-heading">
+                        <label for="resize-scale">Make my image</label>
+                        <span id="resize-scale-value">100% of original size</span>
+                    </div>
+
+                    <input type="range" id="resize-scale" min="10" max="100" value="100">
+                </div>
+
+                <div class="resize-dimensions">
+
+                    <div>
+                        <label for="resize-width">Width (px)</label>
+                        <input type="number" id="resize-width" min="1">
+                    </div>
+
+                    <div>
+                        <label for="resize-height">Height (px)</label>
+                        <input type="number" id="resize-height" min="1">
+                    </div>
+
+                </div>
+
+                <label class="resize-option">
+                    <input type="checkbox" id="resize-maintain-ratio" checked>
+                    Maintain aspect ratio
+                </label>
+
+                <label class="resize-option">
+                    <input type="checkbox" id="resize-prevent-upscaling" checked>
+                    Prevent upscaling
+                </label>
+
+                <button type="button" class="compress-button" id="resize-download-button">
+                    Download resized image
+                </button>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+{% endblock %}
